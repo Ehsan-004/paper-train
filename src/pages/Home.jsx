@@ -1,4 +1,11 @@
 export default function Home() {
+    const now = new Date();
+
+    const day = now.getDate();
+    const monthName = now.toLocaleString('en-US', { month: 'long' });
+    const year = now.getFullYear();
+
+
     return (
         <>
             <div className="home-page">
@@ -9,9 +16,9 @@ export default function Home() {
                         <p className="home-intro">Flip through the tabs or log your thoughts. Today is a brand new page.</p>
                     </div>
                     <div className="date-badge">
-                        <span className="date-month">JUNE</span>
-                        <span className="date-day">15</span>
-                        <span className="date-year">2026</span>
+                        <span className="date-month">{monthName}</span>
+                        <span className="date-day">{day}</span>
+                        <span className="date-year">{year}</span>
                     </div>
                 </header>
 

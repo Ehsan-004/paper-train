@@ -899,13 +899,31 @@ body {
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
+    display: inline-block;
+    user-select: none;
+    position: relative;
 }
 
-.tag-badge-select.active {
+/* Visually hide the radio circle while keeping it focusable */
+.tag-badge-select input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* Active state automatically triggered by the checked radio input */
+.tag-badge-select:has(input:checked) {
     background-color: var(--tag-bg);
     color: var(--color-ink);
     border-color: var(--color-ink);
     box-shadow: 2px 2px 0px var(--color-ink);
+}
+
+/* Maintain a light hover feedback for unchecked items */
+.tag-badge-select:hover {
+    background-color: rgba(43, 45, 66, 0.03);
 }
 
 .submit-bullet-btn {
@@ -938,11 +956,36 @@ body {
 
 /* Visual ruled notebook lines */
 .notebook-sheet-lines {
+    max-height: 400px;
+    /* Constrains the height of the task list container */
+    overflow-y: auto;
+    /* Enables vertical scrolling when items overflow */
+    padding: 8px 16px;
+
+    /* Background lines setup */
     background-image: linear-gradient(var(--color-dots) 1px, transparent 1px);
     background-size: 100% 48px;
-    /* Fits row height perfectly */
     line-height: 48px;
-    padding: 8px 16px;
+
+    /* CRUCIAL: Makes the ruled notebook lines scroll local to the text, 
+     preventing the lines from staying static when text scrolls */
+    background-attachment: local;
+}
+
+/* Custom Cozy Scrollbar to fit the notebook theme */
+.notebook-sheet-lines::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notebook-sheet-lines::-webkit-scrollbar-track {
+    background: transparent;
+    border-left: 1px dashed var(--color-dots);
+    /* Looks like a vertical fold margin */
+}
+
+.notebook-sheet-lines::-webkit-scrollbar-thumb {
+    background-color: var(--color-ink-light);
+    border-radius: 10px;
 }
 
 .task-item {
@@ -2130,5 +2173,55 @@ body {
 @media (max-width: 480px) {
     .ink-selector-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Container to keep actions side-by-side */
+.form-actions-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Cancel Button Styling */
+.cancel-btn {
+    background-color: var(--color-paper);
+    border: var(--border-sketchy);
+    border-radius: var(--radius-organic-2);
+    /* Slightly different irregular shape */
+    padding: 8px 16px;
+    font-family: var(--font-handwritten);
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--color-ink-light);
+    transition: all 0.2s ease;
+    box-shadow: 2px 3px 0px rgba(43, 45, 66, 0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cancel-btn:hover {
+    transform: translateY(-2px);
+    background-color: #fdf0f0;
+    /* Soft pastel red wash on hover */
+    color: #c94a4a;
+    /* Soft red ink */
+    border-color: #c94a4a;
+    box-shadow: 3px 4px 0px rgba(201, 74, 74, 0.2);
+}
+
+/* Adjust layout on small mobile viewports */
+@media (max-width: 480px) {
+    .form-actions-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cancel-btn {
+        justify-content: center;
     }
 }
