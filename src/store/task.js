@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 // {
 //   description: "optional",
 //   priority: "low | medium | high",
-//   status: "active | completed | migrated | note",
+//   status: "active | completed | migrated",
 // }
 
 
@@ -40,6 +40,14 @@ const tasksSlice = createSlice({
                 existingTask.category = category;
             }
         },
+        updateStatus(state, action) {
+            const { id, status } = action.payload;
+            const existingTask = state.tasks.find(task => task.id === id);
+
+            if (existingTask) {
+                existingTask.status = status;
+            }
+        }
     }
 })
 

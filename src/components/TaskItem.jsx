@@ -42,6 +42,20 @@ export default function TaskItem({ id, name, category, status, createdAt, onEdit
         onEdit({ id, name, category });
     }
 
+    function handleChangeStatus() {
+        let newStatus = "completed";
+        if (status === "active")
+            newStatus = "completed";
+
+        else if (status === "completed")
+            newStatus = "migrated";
+
+        else if (status === "migrated")
+            newStatus = "active";
+
+        dispatch(taskActions.updateStatus({ id, status: newStatus }))
+    }
+
     return (
         <div className="task-item migrated">
             <div className="task-left">
@@ -51,7 +65,7 @@ export default function TaskItem({ id, name, category, status, createdAt, onEdit
                     </div>
                 )}
                 {category !== "Note" && (
-                    <button className={`signifier-trigger ${cssClass}`} title={`Status: ${status}`}>
+                    <button onClick={handleChangeStatus} className={`signifier-trigger ${cssClass}`} title={`Status: ${status}`}>
                         <span className="signifier-symbol">{symbol}</span>
                     </button>
                 )}
@@ -60,7 +74,7 @@ export default function TaskItem({ id, name, category, status, createdAt, onEdit
                     <span className="task-text">{name}</span>
                     <div className="task-meta-tags">
                         <span className="tag-badge-label" style={{ backgroundColor: bgColor }}>{category}</span>
-                        <span className="task-time-stamp">{status !== "Migrated" ? createdAt : "Migrated"}</span>
+                        <span className="task-time-stamp">{status !== "migrated" ? createdAt : "migrated"}</span>
                     </div>
                 </div>
             </div>

@@ -67,22 +67,26 @@ export default function About() {
                         </p>
                     </section>
 
-                    <section className="polaroid-wrapper">
-                        <div className="tape-corner top-left"></div>
-                        <div className="tape-corner top-right"></div>
-
-                        <div className="polaroid-photo-frame">
-                            <div className="polaroid-image-area">
-                                <div className="polaroid-doodle">
-                                    ☕☕☕
-                                </div>
-                            </div>
-                            <div className="polaroid-caption">
-                                <p className="polaroid-title">Handcrafted in Haarlem</p>
-                                <p className="polaroid-date">June 2026</p>
-                            </div>
+                    <div className="polaroid-photo-frame">
+                        {/* The image area now contains your GitHub picture */}
+                        <div className="polaroid-image-area">
+                            <a href="https://github.com/Ehsan-004" target="_blank">
+                                <img
+                                    src="https://github.com/ehsan-004.png"
+                                    alt="A portrait of the journal creator, Ehsan"
+                                    className="polaroid-avatar"
+                                />
+                            </a>
                         </div>
-                    </section>
+
+                        {/* The caption area with a new, creative title */}
+                        <div className="polaroid-caption">
+                            <p className="polaroid-title">
+                                Sketched in Code <a href="https://github.com/Ehsan-004" target="_blank" style={{ textDecoration: "none" }}>Ehsan-004</a>
+                            </p>
+                            <p className="polaroid-date">From a Blank Page</p>
+                        </div>
+                    </div>
 
                 </div>
 
